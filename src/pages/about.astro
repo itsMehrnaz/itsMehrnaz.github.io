@@ -1,44 +1,24 @@
 ---
-import AboutHeroImage from '../assets/blog-placeholder-about.jpg';
-import Layout from '../layouts/BlogPost.astro';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION } from '../consts';
 ---
 
-<Layout
-	title="About Me"
-	description="Lorem ipsum dolor sit amet"
-	pubDate={new Date('August 08 2021')}
-	heroImage={AboutHeroImage}
->
-	<p>
-                Hey, welcome to my world! 
-        </p>
-	<p>
-                
-                I'm Mehrnaz — a computer science student who spends most of her time
-                somewhere between low-level systems and the security holes hiding inside them.
-                I like understanding how things actually work under the hood: how a process
-                lives and dies in Windows, how memory gets managed (and mismanaged), and how
-                all of it can break in interesting ways.
-	</p>
-
-	<p>
-		My main playground is offensive security — penetration testing, reverse
-                engineering, CTFs, and the kind of research that turns "wait, why does this
-                work?" into a proper writeup. On the calmer days I write backend code, build
-                things in Rust because I care about memory safety, and occasionally torture
-                myself by implementing a C compiler from scratch
-	</p>
-
-	<p>
-		This blog is where I dump what I learn: security notes, systems internals,
-                Rust experiments, and whatever rabbit hole I've fallen into lately. Some posts
-                are in English, some in Persian — the topic picks the language, not the other
-                way around.
-	</p>
-
-	<p>
-		Pull up a chair. It gets nerdy here. 
-	</p>
-
-	
-</Layout>
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title="About | Mehrnaz Jalalifar" description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>About me</h1>
+			<p>I'm Mehrnaz Jalalifar. I completed my B.Sc. in Computer Science at Hakim Sabzevari University in Iran in July 2026 (GPA 19.02/20).</p>
+			<p>I like understanding how things work under the hood. That took me from operating systems and security challenges to compilers and fault injection. The question I keep coming back to is what happens to a program when the hardware does not execute it as written.</p>
+			<p>At university I headed the Scientific Unit of the Computer Science and AI Association, where I organized programming competitions and ran Linux training sessions.</p>
+			<p>This blog is where I write up what I learn. Some posts are in English and some are in Persian.</p>
+		</main>
+		<Footer />
+	</body>
+</html>
