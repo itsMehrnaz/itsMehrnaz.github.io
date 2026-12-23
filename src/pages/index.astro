@@ -1,51 +1,33 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const posts = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 4);
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-		<style>
-			.hero { text-align: center; padding: 2rem 0 1rem; }
-			.hero h1 { margin-bottom: 0.5rem; }
-			.tagline { max-width: 40rem; margin: 0 auto 1.5rem; color: rgb(var(--gray-dark)); }
-			.links { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
-			.links a { padding: 0.4rem 1rem; border: 1px solid rgb(var(--gray)); border-radius: 999px; text-decoration: none; transition: 0.2s ease; }
-			.links a:hover { border-color: rgb(var(--accent)); color: rgb(var(--accent)); }
-			section { margin-bottom: 2.5rem; }
-			.project-list { list-style: none; padding: 0; display: grid; gap: 1rem; }
-			.project-list li { padding: 1rem 1.25rem; border: 1px solid rgb(var(--gray-light)); border-radius: 12px; transition: 0.2s ease; }
-			.project-list li:hover { box-shadow: var(--box-shadow); }
-			.project-list h3 { margin: 0 0 0.4rem; }
-			.project-list p { margin: 0 0 0.4rem; color: rgb(var(--gray-dark)); }
-			.project-list .meta { font-size: 0.85em; }
-		</style>
 	</head>
 	<body>
 		<Header />
-		<main>
-			<section class="hero">
-				<h1>Hi, I'm Mehrnaz 👾</h1>
-				<p class="tagline">
-					I'm a Computer Science graduate from Hakim Sabzevari University, interested in
-					computer architecture, hardware security and systems programming. I build tools
-					to understand what happens when software meets imperfect hardware, and I write
-					about what I learn.
-				</p>
-				<div class="links">
-					<a href="https://github.com/itsMehrnaz" target="_blank">GitHub</a>
-					<a href="https://www.linkedin.com/in/itsmemhrnz" target="_blank">LinkedIn</a>
-					<a href="https://medium.com/@itsmemehrnaz" target="_blank">Medium</a>
-					<a href="mailto:Mehrnaz.jalalifar.cs@gmail.com">Email</a>
-					<a href="/blog">Blog</a>
-				</div>
-			</section>
+		<main class="page">
+			<h1>Hi, I'm Mehrnaz 👾</h1>
+			<p class="intro">I'm a Computer Science graduate from Hakim Sabzevari University, interested in computer architecture, hardware security and systems programming. I build tools to understand what happens when software meets imperfect hardware, and I write about what I learn.</p>
+			<nav class="links">
+				<a href="https://github.com/itsMehrnaz">GitHub</a>
+				<a href="https://www.linkedin.com/in/itsmemhrnz">LinkedIn</a>
+				<a href="https://medium.com/@itsmemehrnaz">Medium</a>
+				<a href="mailto:Mehrnaz.jalalifar.cs@gmail.com">Email</a>
+			</nav>
 
-			<section>
+			<section class="row">
 				<h2>Research interests</h2>
 				<ul>
 					<li>Fault-injection attacks and countermeasures</li>
@@ -54,38 +36,53 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 				</ul>
 			</section>
 
-			<section>
+			<section class="row">
 				<h2>Projects</h2>
-				<ul class="project-list">
-					<li>
-						<h3>Glitchr: ARM fault-injection simulator</h3>
-						<p class="meta">Rust, Unicorn Engine · July 2026 to present</p>
-						<p>Emulates ARM code, injects instruction-skip faults through execution hooks and program-counter manipulation, and analyzes how each fault changes register state and program behavior.</p>
-						<a href="https://github.com/itsMehrnaz/glitchr" target="_blank">Code</a>
-					</li>
-					<li>
-						<h3>C compiler from scratch</h3>
-						<p class="meta">C · April 2026 to present</p>
-						<p>Started as my Compilers course project and continued independently: lexical analysis, parsing and code generation for a subset of C. Work in progress.</p>
-						<a href="https://github.com/itsMehrnaz/mini-compiler" target="_blank">Code</a>
-					</li>
-					<li>
-						<h3>Energy attribution in wireless sensor networks</h3>
-						<p class="meta">Contiki-NG, Cooja · B.Sc. research, supervised by Dr. Hoda Taheri</p>
-						<p>What do analytical radio energy models actually account for? I measure radio-state energy, including receiver-on time and idle listening, with Energest counters on emulated Tmote Sky motes. Manuscript in preparation.</p>
-					</li>
-					<li>
-						<h3>Inside Protocols: SNMPv2c client</h3>
-						<p class="meta">Rust, Docker · April to June 2026</p>
-						<p>A low-level SNMPv2c GET client that builds BER-encoded packets by hand and sends them over UDP, tested against snmpd.</p>
-						<a href="/blog/snmp_with_rust_en/">Article</a>
-					</li>
-					<li>
-						<h3>GitHub Doc Bot (prototype)</h3>
-						<p class="meta">Python, Gemini API · March to July 2026</p>
-						<p>A pipeline that downloads a public repository, detects its languages and entry points, and generates documentation with AI assistance.</p>
-					</li>
-				</ul>
+				<div class="cards">
+				<article class="card">
+					<h3>Glitchr: ARM fault-injection simulator</h3>
+					<p class="meta">Rust, Unicorn Engine · July 2026 to present</p>
+					<p>Emulates ARM code, injects instruction-skip faults through execution hooks and program-counter manipulation, and analyzes how each fault changes register state and program behavior.</p>
+					<a href="https://github.com/itsMehrnaz/glitchr">Code →</a>
+				</article>
+				<article class="card">
+					<h3>C compiler from scratch</h3>
+					<p class="meta">C · April 2026 to present</p>
+					<p>Started as my Compilers course project and continued independently: lexing, parsing and code generation for a subset of C. Work in progress.</p>
+					<a href="https://github.com/itsMehrnaz/mini-compiler">Code →</a>
+				</article>
+				<article class="card">
+					<h3>Energy attribution in WSNs</h3>
+					<p class="meta">Contiki-NG, Cooja · B.Sc. research, supervised by Dr. Hoda Taheri</p>
+					<p>What do analytical radio energy models account for? I measure radio-state energy, including idle listening, with Energest on emulated Tmote Sky motes. Manuscript in preparation.</p>
+				</article>
+				<article class="card">
+					<h3>Inside Protocols: SNMPv2c client</h3>
+					<p class="meta">Rust, Docker · April to June 2026</p>
+					<p>Builds BER-encoded SNMPv2c GET packets by hand and sends them over UDP, tested against snmpd.</p>
+					<a href="/blog/snmp_with_rust_en/">Article →</a>
+				</article>
+				<article class="card">
+					<h3>GitHub Doc Bot (prototype)</h3>
+					<p class="meta">Python, Gemini API · March to July 2026</p>
+					<p>Downloads a public repository, detects its languages and entry points, and generates documentation with AI assistance.</p>
+				</article>
+				</div>
+			</section>
+
+			<section class="row">
+				<h2>Recent writing</h2>
+				<div>
+					<ul class="plain">
+						{posts.map((post) => (
+							<li>
+								<a href={`/blog/${post.id}/`}>{post.data.title}</a>
+								<time>{post.data.pubDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}</time>
+							</li>
+						))}
+					</ul>
+					<a href="/blog">All posts →</a>
+				</div>
 			</section>
 		</main>
 		<Footer />
