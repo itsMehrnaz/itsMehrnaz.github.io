@@ -21,3 +21,30 @@ main.page { padding-top: 48px; padding-bottom: 64px; text-align: left; }
   .row { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .cards { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* force light theme */
+html:root {
+  color-scheme: light !important;
+  --black: 15, 18, 25 !important;
+  --gray: 96, 115, 159 !important;
+  --gray-light: 229, 233, 240 !important;
+  --gray-dark: 34, 41, 57 !important;
+  --surface: 255, 255, 255 !important;
+  --accent: #2337ff !important;
+}
+html body { background: #fff !important; color: rgb(34, 41, 57) !important; }
+html body :is(h1, h2, h3, h4, strong) { color: rgb(15, 18, 25); }
+
+/* full width */
+.wrap, main.page { max-width: none; padding-left: 5vw; padding-right: 5vw; }
+.intro { max-width: 800px; }
+@media (min-width: 1100px) {
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .card:first-child { grid-column: span 2; }
+}
+
+/* links and small text */
+html body main a, html body main a:visited { color: #1d4ed8 !important; text-decoration: underline; text-underline-offset: 3px; }
+html body main a:hover { color: #7c3aed !important; }
+html body main :is(.meta, time, .date) { color: #64748b !important; font-size: 0.8rem; }
+html body .card .meta { color: #7c3aed !important; font-weight: 600; }
